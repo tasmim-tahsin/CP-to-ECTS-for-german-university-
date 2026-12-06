@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Full Degree CP to ECTS Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">ECTS Converter</a><nav aria-label="Main"><a href="degree.html" aria-current="page">Full degree</a><a href="course.html">Single course</a></nav></header>
+<main class="calc">
+  <h1>CP to ECTS calculator</h1>
+  <p class="sub">Convert your course credit points into ECTS.</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="cp">Credit points of the course (CP)</label>
+      <input id="cp" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 3">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="years">Degree length <span class="hint">(years)</span></label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 4">
+      </div>
+      <div class="field">
+        <label for="total">Total credits <span class="hint">(CP)</span></label>
+        <input id="total" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 148">
+      </div>
+    </div>
+    <p class="msg" id="msg" role="alert"></p>
+
+    <div class="result" aria-live="polite">
+      <div class="num" id="out">–</div>
+      <div class="lbl">ECTS</div>
+      <div class="formula" id="formula">CP × (60 × years) ÷ total credits</div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="reset">Clear</button>
+      <button type="button" class="primary" id="example">Use example</button>
+    </div>
+  </div>
+  <p class="note">Based on the FU Berlin formula: ECTS = CP × (60 × years) ÷ total credits of the degree.</p>
+</main>
+<footer>Made by Tahsin</footer>
+<script>
+(function(){
+  var cp=document.getElementById('cp'), yrs=document.getElementById('years'),
+      tot=document.getElementById('total'), out=document.getElementById('out'),
+      msg=document.getElementById('msg'), formula=document.getElementById('formula');
+  var def='CP × (60 × years) ÷ total credits';
+
+  function fmt(n){
+    return (Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+  }
+  function calc(){
+    var a=cp.value, b=yrs.value, c=tot.value;
+    [cp,yrs,tot].forEach(function(i){i.removeAttribute('aria-invalid')});
+    msg.textContent='';
+    if(a===''||b===''||c===''){out.textContent='–';formula.textContent=def;return;}
+    var x=parseFloat(a), y=parseFloat(b), z=parseFloat(c);
+    if(isNaN(x)||isNaN(y)||isNaN(z)||x<0||y<=0||z<=0){
+      out.textContent='–';formula.textContent=def;
+      msg.textContent='Enter positive numbers. Years and total credits must be above 0.';
+      [[cp,x<0||isNaN(x)],[yrs,y<=0||isNaN(y)],[tot,z<=0||isNaN(z)]].forEach(function(p){
+        if(p[1])p[0].setAttribute('aria-invalid','true');
+      });
+      return;
+    }
+    var r=x*(60*y)/z;
+    out.textContent=fmt(r);
+    formula.textContent=fmt(x)+' × (60 × '+fmt(y)+') ÷ '+fmt(z)+' = '+fmt(r);
+  }
+  [cp,yrs,tot].forEach(function(i){i.addEventListener('input',calc)});
+  document.getElementById('reset').addEventListener('click',function(){
+    cp.value='';yrs.value='';tot.value='';calc();cp.focus();
+  });
+  document.getElementById('example').addEventListener('click',function(){
+    cp.value=3;yrs.value=4;tot.value=120;calc();
+  });
+})();
+</script>
+</body>
+</html>

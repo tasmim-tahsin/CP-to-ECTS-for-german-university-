@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Single Course to ECTS Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">ECTS Converter</a><nav aria-label="Main"><a href="degree.html">Full degree</a><a href="course.html" aria-current="page">Single course</a></nav></header>
+<main class="calc">
+  <h1>Single course to ECTS</h1>
+  <p class="sub">Find the ECTS value of 1 credit point at your university, then convert any course.</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="field">
+        <label for="sem">Standard period of study <span class="hint">(semesters, X)</span></label>
+        <input id="sem" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 8">
+      </div>
+      <div class="field">
+        <label for="total">Total credits of your degree <span class="hint">(Y)</span></label>
+        <input id="total" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 148">
+      </div>
+    </div>
+    <div class="field">
+      <label for="cp">Credits of one course <span class="hint">(optional)</span></label>
+      <input id="cp" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 3">
+    </div>
+    <p class="msg" id="msg" role="alert"></p>
+
+    <div class="result" aria-live="polite">
+      <div class="num" id="z">–</div>
+      <div class="lbl">ECTS per 1 credit point (Z)</div>
+      <div class="formula" id="zf">Z = (30 × X) ÷ Y</div>
+      <div class="sub2" id="course" hidden></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="reset">Clear</button>
+      <button type="button" class="primary" id="example">Use example</button>
+    </div>
+  </div>
+  <p class="note">1 credit point of your university = (30 × X) ÷ Y ECTS, where X is the standard period of study in semesters and Y is the total credits assigned by your university.</p>
+</main>
+<footer>Made by Tahsin</footer>
+<script>
+(function(){
+  var sem=document.getElementById('sem'), tot=document.getElementById('total'), cp=document.getElementById('cp'),
+      z=document.getElementById('z'), zf=document.getElementById('zf'), course=document.getElementById('course'),
+      msg=document.getElementById('msg'), def='Z = (30 × X) ÷ Y';
+  function fmt(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('en-US',{maximumFractionDigits:d});}
+  function calc(){
+    [sem,tot,cp].forEach(function(i){i.removeAttribute('aria-invalid')});
+    msg.textContent='';course.hidden=true;
+    if(sem.value===''||tot.value===''){z.textContent='–';zf.textContent=def;return;}
+    var x=parseFloat(sem.value), y=parseFloat(tot.value), c=cp.value===''?null:parseFloat(cp.value);
+    var bad=[[sem,isNaN(x)||x<=0],[tot,isNaN(y)||y<=0],[cp,c!==null&&(isNaN(c)||c<0)]];
+    if(bad.some(function(p){return p[1]})){
+      z.textContent='–';zf.textContent=def;
+      msg.textContent='Enter positive numbers. Semesters and total credits must be above 0.';
+      bad.forEach(function(p){if(p[1])p[0].setAttribute('aria-invalid','true')});
+      return;
+    }
+    var zz=30*x/y;
+    z.textContent=fmt(zz,4);
+    zf.textContent='(30 × '+fmt(x,2)+') ÷ '+fmt(y,2)+' = '+fmt(zz,4);
+    if(c!==null){
+      course.hidden=false;
+      course.innerHTML=fmt(c,2)+' credits × '+fmt(zz,4)+' = <b>'+fmt(c*zz,2)+' ECTS</b>';
+    }
+  }
+  [sem,tot,cp].forEach(function(i){i.addEventListener('input',calc)});
+  document.getElementById('reset').addEventListener('click',function(){sem.value='';tot.value='';cp.value='';calc();sem.focus();});
+  document.getElementById('example').addEventListener('click',function(){sem.value=8;tot.value=148;cp.value=3;calc();});
+})();
+</script>
+</body>
+</html>

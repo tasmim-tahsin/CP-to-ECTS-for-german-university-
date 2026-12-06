@@ -42,6 +42,7 @@ const sectionTitle = "heading mb-2.5 text-[clamp(1.6rem,3.6vw,2.3rem)] leading-[
 export default function Home() {
   return (
     <>
+    <meta name="google-site-verification" content="FedQY4FxW_r4vTpsrt_Ew_b5j0Gi97ie0ojE4tNrKqA" />
       <JsonLd
         data={{
           "@context": "https://schema.org",

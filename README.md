@@ -1,7 +1,5 @@
 # ECTS Converter
 
-Tahsin
-
 Next.js (App Router) + React + Tailwind CSS v4 + TypeScript.
 
 ## Run locally

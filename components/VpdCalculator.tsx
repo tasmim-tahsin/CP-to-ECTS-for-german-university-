@@ -129,9 +129,9 @@ export default function VpdCalculator() {
       <div className="rounded-[14px] border border-line bg-surface p-5">
         <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
           <Field id="max" label="Maximum grade" hint="(best on your scale)" placeholder="e.g. 4.00" value={max} onChange={setMax} invalid={bad.max} inputRef={firstInput} />
-          <Field id="min" label="Minimum passing grade" hint="(lowest pass)" placeholder="e.g. 2.00" value={min} onChange={setMin} invalid={bad.min} />
+          <Field id="min" label="Minimum passing grade" hint="(lowest pass)" placeholder="e.g. 2.50" value={min} onChange={setMin} invalid={bad.min} />
         </div>
-        <Field id="grade" label="Your grade" hint="(final CGPA or grade)" placeholder="e.g. 2.75" value={grade} onChange={setGrade} invalid={bad.grade} />
+        <Field id="grade" label="Your grade" hint="(final CGPA or grade)" placeholder="e.g. 3.50" value={grade} onChange={setGrade} invalid={bad.grade} />
         <ErrorMessage>{error}</ErrorMessage>
         <div className="mt-2 flex gap-2.5">
           <button
@@ -150,8 +150,8 @@ export default function VpdCalculator() {
             type="button"
             onClick={() => {
               setMax("4");
-              setMin("2");
-              setGrade("2.75");
+              setMin("2.5");
+              setGrade("3.50");
             }}
             className="flex-1 cursor-pointer rounded-[10px] border border-accent bg-accent p-3 font-semibold text-accent-ink"
           >

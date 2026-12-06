@@ -1,6 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import HeroArt from "@/components/HeroArt";
 import { CourseIcon, DegreeIcon } from "@/components/CalculatorIcons";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+function GradeIcon() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className="mb-1.5 size-16">
+      <rect x="6" y="26" width="52" height="12" rx="6" fill="var(--accent)" fillOpacity=".7" />
+      <rect x="6" y="26" width="26" height="12" rx="6" fill="var(--accent)" />
+      <circle cx="32" cy="32" r="9" fill="#f4b942" stroke="#fff" strokeWidth="3" />
+      <path d="M12 50h8M28 50h8M44 50h8" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeOpacity=".5" />
+    </svg>
+  );
+}
 
 const points = ["Free to use", "No sign-up", "Works on your phone"];
 
@@ -26,6 +42,17 @@ const sectionTitle = "heading mb-2.5 text-[clamp(1.6rem,3.6vw,2.3rem)] leading-[
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: SITE_URL,
+          inLanguage: "en",
+          description:
+            "Free calculators to convert Bangladeshi credit points to ECTS for German university applications.",
+        }}
+      />
       {/* Hero */}
       <section className="mt-4 grid grid-cols-1 items-center gap-2 overflow-hidden rounded-[28px] border border-white/10 bg-hero px-6 py-9 text-white md:grid-cols-[.9fr_1.1fr] md:py-12 md:pr-9 md:pl-11">
         <div>
@@ -57,7 +84,7 @@ export default function Home() {
       <section className="mt-16 md:mt-[84px]" aria-labelledby="calc-h">
         <h2 id="calc-h" className={sectionTitle}>Choose your calculator</h2>
         <p className="mb-7 max-w-[58ch] text-muted">
-          Use the full-degree calculator when you know your degree length in years. Use the single-course calculator when you work in semesters.
+          Use the full-degree calculator when you know your degree length in years. Use the single-course calculator when you work in semesters. Use the VPD calculator to estimate your final grade on the German scale.
         </p>
         <div className="grid gap-5 md:grid-cols-2">
           <Link href="/degree" className="group flex flex-col gap-2.5 rounded-[22px] border border-line bg-surface p-7 transition hover:-translate-y-0.5 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -73,6 +100,30 @@ export default function Home() {
             <p className="text-muted">Find what 1 credit point of your university is worth in ECTS, then convert any course.</p>
             <div className="mt-auto rounded-[10px] bg-tint px-3.5 py-3 text-[.92rem] font-semibold text-accent">Z = (30 × semesters) ÷ total credits</div>
             <span className="font-bold text-accent group-hover:underline">Open calculator</span>
+          </Link>
+          <Link href="/vpd" className="group grid items-center gap-6 rounded-[22px] border border-line bg-surface p-7 transition hover:-translate-y-0.5 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:col-span-2 md:grid-cols-[1.1fr_.9fr] md:gap-10">
+            <div className="flex flex-col gap-2.5">
+              <GradeIcon />
+              <h3 className="heading text-[1.4rem] tracking-[-0.02em]">VPD German grade calculator</h3>
+              <p className="text-muted">Convert your final grade to the German 1.0 to 5.0 scale with the Modified Bavarian Formula, including the KMK rule of truncating instead of rounding.</p>
+              <div className="mt-1 rounded-[10px] bg-tint px-3.5 py-3 text-[.92rem] font-semibold text-accent">1 + 3 × (Max − Yours) ÷ (Max − Min passing)</div>
+              <span className="font-bold text-accent group-hover:underline">Open calculator</span>
+            </div>
+            <div aria-hidden="true" className="rounded-2xl bg-page p-5">
+              <p className="text-[.7rem] font-semibold tracking-[0.12em] text-muted">SAMPLE RESULT</p>
+              <div className="mt-2 flex items-end gap-2.5">
+                <span className="heading text-[3.2rem] leading-none text-[#d97706]">2.8</span>
+                <span className="mb-1.5 rounded-full bg-[#d97706]/15 px-3 py-1 text-[.8rem] font-bold text-[#d97706]">Befriedigend</span>
+              </div>
+              <div className="mt-5 px-[9px]">
+                <div className="relative h-2 rounded-full" style={{ background: "linear-gradient(90deg,#16a34a 0%,#0ea5e9 35%,#f59e0b 62%,#ea580c 80%,#ef4444 100%)" }}>
+                  <span className="absolute top-1/2 size-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#14201c] shadow-md ring-[3px] ring-white" style={{ left: "45%" }} />
+                </div>
+                <div className="mt-3 flex justify-between font-mono text-[.72rem] text-muted">
+                  <span>1.0</span><span>2.0</span><span>3.0</span><span>4.0</span><span>5.0</span>
+                </div>
+              </div>
+            </div>
           </Link>
         </div>
       </section>
@@ -147,6 +198,7 @@ export default function Home() {
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link href="/degree" className={btnGold}>Convert a full degree</Link>
           <Link href="/course" className={btnGhost}>Convert one course</Link>
+          <Link href="/vpd" className={btnGhost}>VPD grade calculator</Link>
         </div>
       </section>
     </>

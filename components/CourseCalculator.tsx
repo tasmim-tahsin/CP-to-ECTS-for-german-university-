@@ -29,6 +29,7 @@ export default function CourseCalculator() {
     <CalcShell
       title="Single course to ECTS"
       subtitle="Find the ECTS value of 1 credit point at your university, then convert any course."
+      hasInput={sem !== "" || total !== "" || cp !== ""}
       note="1 credit point of your university = (30 × X) ÷ Y ECTS, where X is the standard period of study in semesters and Y is the total credits assigned by your university."
       onClear={() => {
         setSem("");

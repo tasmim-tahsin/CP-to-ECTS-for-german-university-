@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Field from "./Field";
-import { ErrorMessage } from "./CalcShell";
+import { ActionButtons, ErrorMessage } from "./CalcShell";
 
 /* ---------- German grade scale ---------- */
 
@@ -124,7 +124,7 @@ export default function VpdCalculator() {
   const position = final === null ? 0 : ((Math.min(Math.max(final, 1), 5) - 1) / 4) * 100;
 
   return (
-    <div className="mx-auto w-full max-w-160">
+    <div className="mx-auto w-full max-w-[640px]">
       {/* Inputs */}
       <div className="rounded-[14px] border border-line bg-surface p-5">
         <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
@@ -133,31 +133,21 @@ export default function VpdCalculator() {
         </div>
         <Field id="grade" label="Your grade" hint="(final CGPA or grade)" placeholder="e.g. 3.50" value={grade} onChange={setGrade} invalid={bad.grade} />
         <ErrorMessage>{error}</ErrorMessage>
-        <div className="mt-2 flex gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              setMax("");
-              setMin("");
-              setGrade("");
-              firstInput.current?.focus();
-            }}
-            className="flex-1 cursor-pointer rounded-[10px] border border-line bg-surface p-3 font-semibold"
-          >
-            Clear
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMax("4");
-              setMin("2.5");
-              setGrade("3.50");
-            }}
-            className="flex-1 cursor-pointer rounded-[10px] border border-accent bg-accent p-3 font-semibold text-accent-ink"
-          >
-            Use example
-          </button>
-        </div>
+        <ActionButtons
+          className="mt-2"
+          hasInput={max !== "" || min !== "" || grade !== ""}
+          onClear={() => {
+            setMax("");
+            setMin("");
+            setGrade("");
+            firstInput.current?.focus();
+          }}
+          onExample={() => {
+            setMax("4");
+            setMin("2.5");
+            setGrade("3.50");
+          }}
+        />
       </div>
 
       {/* Result */}
@@ -182,7 +172,7 @@ export default function VpdCalculator() {
         </div>
 
         {/* scale */}
-        <div className="mt-7 px-2.75">
+        <div className="mt-7 px-[11px]">
           <div
             role="img"
             aria-label={
@@ -198,7 +188,7 @@ export default function VpdCalculator() {
           >
             {final !== null && (
               <span
-                className="absolute top-1/2 size-5.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#14201c] shadow-md ring-[3px] ring-white transition-[left] duration-500 motion-reduce:transition-none"
+                className="absolute top-1/2 size-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#14201c] shadow-md ring-[3px] ring-white transition-[left] duration-500 motion-reduce:transition-none"
                 style={{ left: `${position}%` }}
               />
             )}
@@ -223,7 +213,7 @@ export default function VpdCalculator() {
         {/* working */}
         {exact !== null && final !== null && (
           <div className="mt-4 space-y-1 text-[.85rem] text-muted">
-            <p className="wrap-break-word">
+            <p className="break-words">
               1 + 3 × ({show(mx)} − {show(yg)}) ÷ ({show(mx)} − {show(mn)}) = <b className="text-ink">{show(exact)}</b>
             </p>
             <p>
@@ -235,7 +225,7 @@ export default function VpdCalculator() {
 
       {/* Scale table */}
       <div className="mt-5 overflow-x-auto rounded-[20px] border border-line bg-surface">
-        <table className="w-full min-w-115 text-left text-[.9rem]">
+        <table className="w-full min-w-[460px] text-left text-[.9rem]">
           <caption className="px-5 pt-4 pb-2 text-left text-[.75rem] font-semibold tracking-[0.12em] text-muted">
             GERMAN GRADE SCALE
           </caption>

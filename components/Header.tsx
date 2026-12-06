@@ -8,7 +8,9 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/degree", label: "Full degree", short: "Degree" },
   { href: "/course", label: "Single course", short: "Course" },
+  { href: "/vpd", label: "VPD Calculator", short: "VPD" },
   { href: "/matching", label: "Requirements Matching", short: "Matching" },
+  
 ];
 
 /** Brand mark: a dotted route from a credit point to its ECTS value. */

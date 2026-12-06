@@ -56,27 +56,6 @@ a{color:inherit}
 .foot-note{color:var(--muted);font-size:.8rem;margin:24px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.foot-link{transition:none}}
 
-/* landing */
-.hero{width:100%;max-width:960px;padding:56px 0 36px}
-.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:15ch}
-.hero p{color:var(--muted);font-size:1.1rem;max-width:52ch;margin:0}
-.routes{width:100%;max-width:960px;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 40px}
-@media (max-width:640px){.routes{grid-template-columns:1fr}}
-.route{
-  display:flex;flex-direction:column;gap:10px;text-decoration:none;
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;
-  transition:border-color .15s, transform .15s;
-}
-.route:hover{border-color:var(--accent);transform:translateY(-2px)}
-.route h2{margin:0;font-size:1.25rem;letter-spacing:-.01em}
-.route p{margin:0;color:var(--muted)}
-.route .eq{
-  margin-top:auto;padding:12px 14px;border-radius:10px;background:var(--result-bg);
-  color:var(--accent);font-weight:600;font-size:.92rem;font-variant-numeric:tabular-nums;
-}
-.route .go{font-weight:600;color:var(--accent)}
-@media (prefers-reduced-motion:reduce){.route{transition:none}.route:hover{transform:none}}
-
 /* calculators */
 main.calc{width:100%;max-width:440px;margin-top:8px}
 main.calc h1{font-size:1.4rem;margin:8px 0 4px;letter-spacing:-.01em}

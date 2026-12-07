@@ -81,6 +81,45 @@ export default function Home() {
         <HeroArt />
       </section>
 
+            {/* Intro video */}
+      <section className="mt-16 md:mt-[84px]" aria-labelledby="intro-h">
+        <div className="grid items-center gap-8 rounded-[26px] border border-line bg-surface p-[22px] md:grid-cols-[1fr_auto] md:gap-14 md:p-10">
+          <div>
+            <h2 id="intro-h" className={sectionTitle}>See how it works in under a minute</h2>
+            <p className="mb-6 max-w-[46ch] text-muted">
+              A quick walkthrough of converting your Bangladeshi credits to ECTS and your final grade to the German scale, so you can start your application with confidence.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/degree" className={btnGold}>Try the calculator</Link>
+            </div>
+          </div>
+
+          <div className="mx-auto aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-[28px] border border-line bg-black shadow-xl md:max-w-[300px]">
+            {/* <video
+              className="size-full object-cover"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/public/videos/intro-poster.png"
+              aria-label="Promotional introduction to the ECTS and VPD calculators"
+            >
+              <source src="/public/videos/intro.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video> */}
+
+            <iframe
+  className="size-full"
+  src="https://www.youtube-nocookie.com/embed/f1sHze5ERjc?rel=0&playsinline=1"
+  title="Promotional introduction to the ECTS and VPD calculators"
+  allow="accelerometer; encrypted-media; picture-in-picture; web-share"
+  allowFullScreen
+  loading="lazy"
+  referrerPolicy="strict-origin-when-cross-origin"
+/>
+          </div>
+        </div>
+      </section>
+
       {/* Calculators */}
       <section className="mt-16 md:mt-[84px]" aria-labelledby="calc-h">
         <h2 id="calc-h" className={sectionTitle}>Choose your calculator</h2>

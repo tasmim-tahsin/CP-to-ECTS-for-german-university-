@@ -30,7 +30,7 @@ export default function DegreeCalculator() {
       title="CP to ECTS calculator"
       subtitle="Convert your course credit points into ECTS."
       hasInput={cp !== "" || years !== "" || total !== ""}
-      note="Based on the FU Berlin formula: ECTS = CP × (60 × years) ÷ total credits of the degree."
+      // note="Based on the FU Berlin formula: ECTS = CP × (60 × years) ÷ total credits of the degree."
       onClear={() => {
         setCp("");
         setYears("");

@@ -1,7 +1,7 @@
 type Props = {
   title: string;
   subtitle: string;
-  note: string;
+  // note: string;
   onClear: () => void;
   onExample: () => void;
   /** True when any field has a value. The example button is disabled then, so it cannot overwrite typed data. */
@@ -9,16 +9,16 @@ type Props = {
   children: React.ReactNode;
 };
 
-export default function CalcShell({ title, subtitle, note, onClear, onExample, hasInput, children }: Props) {
+export default function CalcShell({ title, subtitle, onClear, onExample, hasInput, children }: Props) {
   return (
-    <div className="mx-auto mt-2 w-full max-w-[440px]">
+    <div className="mx-auto mt-2 w-full max-w-[440px] mb-10">
       <h1 className="mt-2 mb-1 text-[1.4rem] font-bold tracking-tight">{title}</h1>
       <p className="mb-5 text-[.95rem] text-muted">{subtitle}</p>
       <div className="rounded-[14px] border border-line bg-surface p-5">
         {children}
         <ActionButtons onClear={onClear} onExample={onExample} hasInput={hasInput} className="mt-4" />
       </div>
-      <p className="mx-1 mt-4 mb-8 text-center text-[.8rem] text-muted">{note}</p>
+      {/* <p className="mx-1 mt-4 mb-8 text-center text-[.8rem] text-muted">{note}</p> */}
     </div>
   );
 }

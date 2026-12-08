@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import CalcShell, { BigNumber, ErrorMessage, ResultBox } from "./CalcShell";
 import Field from "./Field";
+import MyCourses from "./MyCourses";
 import { ectsPerCredit, fmt } from "@/lib/ects";
 
 const DEFAULT_FORMULA = "Z = (30 × X) ÷ Y";
@@ -26,11 +27,12 @@ export default function CourseCalculator() {
   const z = ready && !hasError ? ectsPerCredit(x, y) : null;
 
   return (
+    <>
     <CalcShell
       title="Single course to ECTS"
       subtitle="Find the ECTS value of 1 credit point at your university, then convert any course."
       hasInput={sem !== "" || total !== "" || cp !== ""}
-      note="1 credit point of your university = (30 × X) ÷ Y ECTS, where X is the standard period of study in semesters and Y is the total credits assigned by your university."
+      // note="1 credit point of your university = (30 × X) ÷ Y ECTS, where X is the standard period of study in semesters and Y is the total credits assigned by your university."
       onClear={() => {
         setSem("");
         setTotal("");
@@ -62,5 +64,7 @@ export default function CourseCalculator() {
         )}
       </ResultBox>
     </CalcShell>
+    <MyCourses z={z} />
+    </>
   );
 }

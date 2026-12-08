@@ -38,15 +38,15 @@ export default function DegreeCalculator() {
         firstInput.current?.focus();
       }}
       onExample={() => {
-        setCp("3");
+        setCp("136");
         setYears("4");
-        setTotal("120");
+        setTotal("136");
       }}
     >
-      <Field id="cp" label="Credit points of the course (CP)" placeholder="e.g. 3" value={cp} onChange={setCp} invalid={bad.cp} inputRef={firstInput} />
+      <Field id="cp" label="Credits completed" placeholder="e.g. 136" value={cp} onChange={setCp} invalid={bad.cp} inputRef={firstInput} />
       <div className="grid grid-cols-1 gap-x-3 min-[381px]:grid-cols-2">
         <Field id="years" label="Degree length" hint="(years)" placeholder="e.g. 4" value={years} onChange={setYears} invalid={bad.years} />
-        <Field id="total" label="Total credits" hint="(CP)" placeholder="e.g. 148" value={total} onChange={setTotal} invalid={bad.total} />
+        <Field id="total" label="Total credits" hint="(CP)" placeholder="e.g. 136" value={total} onChange={setTotal} invalid={bad.total} />
       </div>
       <ErrorMessage>{hasError ? "Enter positive numbers. Years and total credits must be above 0." : ""}</ErrorMessage>
 
@@ -54,6 +54,9 @@ export default function DegreeCalculator() {
         <BigNumber value={result === null ? "–" : fmt(result)} label="ECTS" />
         <div className="mt-2.5 text-[.82rem] break-words text-muted">
           {result === null ? DEFAULT_FORMULA : `${fmt(x)} × (60 × ${fmt(y)}) ÷ ${fmt(z)} = ${fmt(result)}`}
+        </div>
+        <div className="mt-2 text-[.82rem] break-words text-muted underline decoration-dashed decoration-1 underline-offset-2">
+          Remember a 4 years Bachelor's degree from Bangladesh will count as <span className=" text-[1rem] text-amber-300">180</span> ECTS !
         </div>
       </ResultBox>
     </CalcShell>
